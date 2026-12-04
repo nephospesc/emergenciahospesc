@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de Dados</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #0b5ed7; color: #fff; }
+    .tabela-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <h1>Painel de Dados</h1>
+  <p id="status">Carregando...</p>
+  <div class="tabela-wrap">
+    <table id="tabela"><thead></thead><tbody></tbody></table>
+  </div>
+
+  <script>
+    const URL_API = https://script.google.com/macros/s/AKfycbyEWV9EqwHPRnpL9V5BqFBWvtomPxVDkurFBvWNOwNBCou84vWKJEmY_-NJCI0qRJPbxA/exec;
+
+    fetch(URL_API)
+      .then(resp => resp.json())
+      .then(dados => {
+        const status = document.getElementById('status');
+        if (!dados.length) { status.textContent = 'Nenhum dado encontrado.'; return; }
+
+        const colunas = Object.keys(dados[0]);
+        const thead = document.querySelector('#tabela thead');
+        const tbody = document.querySelector('#tabela tbody');
+
+        const trHead = document.createElement('tr');
+        colunas.forEach(c => {
+          const th = document.createElement('th');
+          th.textContent = c;
+          trHead.appendChild(th);
+        });
+        thead.appendChild(trHead);
+
+        dados.forEach(linha => {
+          const tr = document.createElement('tr');
+          colunas.forEach(c => {
+            const td = document.createElement('td');
+            td.textContent = linha[c];
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+
+        status.textContent = 'Atualizado em ' + new Date().toLocaleString('pt-BR');
+      })
+      .catch(erro => {
+        document.getElementById('status').textContent = 'Erro ao carregar os dados.';
+        console.error(erro);
+      });
+  </script>
+</body>
+</html>
