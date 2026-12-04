@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-leitura="normal">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEP HOSPESC · Enfermagem em Urgência e Emergência</title>
+  <style>
+    :root{
+      --fundo:#f3f8fc;
+      --superficie:#ffffff;
+      --tinta:#0b2545;
+      --tinta-forte:#04162a;
+      --suave:#3d5a75;
+      --borda:#cbdcec;
+      --azul:#0a4d8f;
+      --azul-claro:#0079b8;
+      --realce:#e7f2fb;
+      --vermelho:#b31920;
+      --verm-fundo:#fdeeee;
+      --tela:#0a1220;
+      --ecg:#37c47f;
+      --plet:#3fa9e0;
+      --capno:#f0a72b;
+      --raio:14px;
+      --fs:18px;
+      --lh:1.7;
+      --ls:.01em;
+      --ws:.05em;
+    }
+
+    /* ---------- MODO LEITURA PARA DISLEXIA ---------- */
+    html[data-leitura="facil"]{
+      --fundo:#fdfbf1;
+      --superficie:#fffef8;
+      --borda:#e0dac6;
+      --tinta:#10243d;
+      --suave:#3b5170;
+      --lh:2.05;
+      --ls:.055em;
+      --ws:.17em;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      background:var(--fundo);
+      color:var(--tinta);
+      font-family:"Atkinson Hyperlegible",Verdana,Tahoma,sans-serif;
+      font-size:var(--fs);
+      line-height:var(--lh);
+      letter-spacing:var(--ls);
+      word-spacing:var(--ws);
+      text-align:left;
+      -webkit-text-size-adjust:100%;
+    }
+
+    html[data-leitura="facil"] body{
+      font-family:Verdana,Tahoma,"Trebuchet MS",sans-serif;
+    }
+
+    /* ---------- CABEÇALHO CLARO ---------- */
+    header{
+      background:var(--superficie);
+      color:var(--tinta);
+      padding:14px 18px 0;
+      border-bottom:3px solid var(--azul);
+      position:sticky; top:0; z-index:30;
+      box-shadow:0 2px 10px rgba(11,37,69,.06);
+    }
+    .topo{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:12px}
+    .logo-box{display:inline-flex; align-items:center}
+    .logo-box svg{display:block; width:210px; height:auto; max-width:48vw}
+    .titulo-app h1{
+      margin:0; font-size:1.18rem; line-height:1.35;
+      color:var(--tinta-forte); font-weight:700;
+    }
+    .titulo-app p{
+      margin:2px 0 0; font-size:.82rem; color:var(--suave);
+      letter-spacing:.02em;
+    }
+
+    /* ---------- CONTROLES ---------- */
+    .tools{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+      margin-bottom:10px;
+    }
+    .tools button, .tools input{
+      font:inherit; font-size:.86rem;
+      border:1px solid var(--borda);
+      background:var(--superficie);
+      color:var(--tinta);
+      padding:7px 13px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+    .tools button:hover{border-color:var(--azul); background:var(--realce)}
+    .tools button.faixa{
+      width:44px; font-weight:700; font-size:1.05rem;
+      padding:7px 0; text-align:center;
+    }
+    .tools #btnLeitura{font-weight:600}
+    .tools #btnLeitura[aria-pressed="true"]{
+      background:var(--azul); color:#fff; border-color:var(--azul);
+    }
+    .tools #btnLeitura[aria-pressed="true"]::before{content:"✓ "}
+    .tools .valor-fonte{
+      font-size:.84rem; color:var(--suave);
+      min-width:52px; text-align:center;
+      font-variant-numeric:tabular-nums;
+    }
+    .tools input{
+      flex:1; min-width:170px; cursor:text;
+      background:var(--fundo);
+    }
+    .tools input::placeholder{color:var(--suave)}
+    .tools button:focus-visible,
+    .tools input:focus-visible,
+    nav button:focus-visible,
+    .btn:focus-visible,
+    .alt:focus-visible,
+    .conduta:focus-visible{
+      outline:3px solid var(--azul);
+      outline-offset:2px;
+    }
+
+    /* ---------- ABAS ---------- */
+    nav{display:flex; gap:6px; overflow-x:auto; padding-bottom:0}
+    nav button{
+      font:inherit; font-size:.9rem; white-space:nowrap; cursor:pointer;
+      background:transparent; color:var(--tinta);
+      border:1px solid transparent; border-bottom:none;
+      padding:9px 14px; border-radius:10px 10px 0 0;
+    }
+    nav button:hover{background:var(--realce)}
+    nav button[aria-selected="true"]{
+      background:var(--azul); color:#fff; font-weight:700;
+      border-color:var(--azul);
+    }
+
+    /* ---------- CONTEÚDO ---------- */
+    main{max-width:1180px; margin:0 auto; padding:24px 18px 60px}
+    h2{
+      font-size:1.22rem; margin:0 0 16px;
+      color:var(--tinta-forte); font-weight:700;
+    }
+    h3{
+      font-size:1.02rem; margin:22px 0 10px;
+      color:var(--tinta-forte); font-weight:700;
+    }
+    .cartao{
+      background:var(--superficie);
+      border:1px solid var(--borda);
+      border-radius:var(--raio);
+      padding:20px 22px;
+      margin-bottom:16px;
+      box-shadow:0 1px 3px rgba(11,37,69,.04);
+    }
+    .cartao ul{margin:8px 0 0; padding-left:22px}
+    .cartao li{margin-bottom:9px}
+    .cartao p{margin:0 0 12px}
+    .cartao p:last-child{margin-bottom:0}
+
+    /* limite de linha no modo leitura */
+    html[data-leitura="facil"] .cartao p,
+    html[data-leitura="facil"] .cartao li,
+    html[data-leitura="facil"] .alt,
+    html[data-leitura="facil"] .conduta,
+    html[data-leitura="facil"] .feedback{
+      max-width:62ch;
+    }
+    html[data-leitura="facil"] .cartao li{margin-bottom:15px}
+    html[data-leitura="facil"] .cartao p{margin-bottom:15px}
+
+    .refs{
+      font-size:.82rem; color:var(--suave);
+      margin-top:14px; padding-top:10px;
+      border-top:1px dashed var(--borda);
+    }
+    .selo{
+      display:inline-block; font-size:.75rem; font-weight:600;
+      background:var(--realce); color:var(--azul);
+      border:1px solid #bcd9ee;
+      padding:3px 11px; border-radius:20px; margin-bottom:10px;
+    }
+
+    /* ---------- BOTÕES ---------- */
+    .btn{
+      font:inherit; font-size:.94rem; cursor:pointer;
+      border:none; border-radius:11px;
+      background:var(--azul); color:#fff;
+      padding:10px 18px; margin-top:10px;
+    }
+    .btn:hover{background:#083d72}
+    .btn.ghost{
+      background:transparent; color:var(--azul);
+      border:1px solid var(--azul);
+    }
+    .btn.ghost:hover{background:var(--realce)}
+
+    /* ---------- QUESTÕES ---------- */
+    .alt{
+      display:block; width:100%; text-align:left;
+      font:inherit; font-size:.97rem; cursor:pointer;
+      background:var(--superficie); color:var(--tinta);
+      border:1px solid var(--borda);
+      border-radius:11px;
+      padding:13px 15px; margin-bottom:9px;
+    }
+    .alt:hover{border-color:var(--azul); background:var(--realce)}
+    .alt.certa{
+      border-color:var(--azul); border-left-width:6px;
+      background:var(--realce); font-weight:600;
+    }
+    .alt.errada{
+      border-color:var(--vermelho); border-left-width:6px;
+      background:var(--verm-fundo);
+    }
+    .gabarito{
+      display:none; margin-top:14px; padding:15px;
+      border-left:5px solid var(--azul);
+      background:var(--realce);
+      border-radius:0 10px 10px 0;
+    }
+    .gabarito.show{display:block}
+    .placar{font-weight:700; color:var(--azul); font-size:1.02rem}
+
+    /* ---------- MAPAS ---------- */
+    .mapa{display:flex; flex-direction:column; gap:12px}
+    .ramo{border-left:4px solid var(--azul-claro); padding-left:15px}
+    .ramo strong{display:block; color:var(--tinta-forte); margin-bottom:2px}
+    .ramo span{font-size:.92rem; color:var(--suave)}
+
+    /* ---------- ERRO ---------- */
+    .erro-box{border-left:6px solid var(--vermelho); background:var(--verm-fundo)}
+    .erro-box code{
+      display:block; background:#fff; color:var(--tinta-forte);
+      padding:10px 12px; border-radius:8px; margin-top:10px;
+      font-size:.84rem; word-break:break-word;
+      border:1px solid var(--borda);
+    }
+
+    footer{
+      max-width:1180px; margin:0 auto; padding:20px 18px;
+      font-size:.82rem; color:var(--suave);
+      border-top:1px solid var(--borda);
+    }
+
+    /* ---------- SIMULADOR ---------- */
+    .casos-sel{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+    .caso-btn{
+      font:inherit; font-size:.86rem; cursor:pointer; border-radius:11px;
+      border:1px solid var(--borda); background:var(--superficie);
+      color:var(--tinta); padding:9px 15px;
+    }
+    .caso-btn:hover{border-color:var(--azul); background:var(--realce)}
+    .caso-btn[aria-pressed="true"]{
+      background:var(--azul); color:#fff; border-color:var(--azul); font-weight:700;
+    }
+    .barra-sim{
+      display:flex; gap:16px; flex-wrap:wrap;
+      align-items:center; font-size:.9rem;
+    }
+    .barra-sim label{display:inline-flex; gap:7px; align-items:center; cursor:pointer}
+    .grid-sim{
+      display:grid;
+      grid-template-columns:minmax(0,45fr) minmax(0,55fr);
+      gap:16px; align-items:start;
+    }
+    .grid-sim > div{min-width:0}
+    @media (max-width:900px){
+      .grid-sim{grid-template-columns:1fr}
+      .col-monitor{order:-1}
+    }
+
+    .tela-monitor{
+      background:var(--tela); border-radius:12px;
+      padding:10px; border:3px solid var(--azul);
+    }
+    .faixa-alarme{
+      display:flex; gap:10px; justify-content:space-between;
+      align-items:center; background:#0b1524;
+      border-radius:8px; padding:7px 11px; margin-bottom:8px;
+      font-size:.8rem; color:#d5e6f4;
+    }
+    .faixa-alarme.alerta{
+      background:#c8161d; color:#fff; font-weight:700;
+      animation:pisca 1s steps(2) infinite;
+    }
+    @keyframes pisca{50%{opacity:.55}}
+    #cvMonitor{
+      display:block; width:100%; height:auto;
+      border-radius:8px; background:#060b14;
+    }
+    .vitais{
+      display:grid; grid-template-columns:repeat(3,1fr);
+      gap:7px; margin-top:9px;
+    }
+    .vital{background:#0b1524; border-radius:8px; padding:7px 9px; color:#fff}
+    .vital small{
+      display:block; font-size:.68rem; letter-spacing:.1em;
+      color:#93b6d0; text-transform:uppercase;
+    }
+    .vital b{
+      font-size:1.32rem; line-height:1.15;
+      font-variant-numeric:tabular-nums;
+    }
+    .vital.ecg b{color:var(--ecg)}
+    .vital.plet b{color:var(--plet)}
+    .vital.capno b{color:var(--capno)}
+    .vital.fora b{animation:pisca 1s steps(2) infinite; color:#ff5a5f}
+    .monitor-ctrl{display:flex; gap:9px; margin-top:10px; flex-wrap:wrap}
+    .monitor-ctrl button{
+      font:inherit; font-size:.8rem; cursor:pointer;
+      border-radius:8px; border:1px solid var(--borda);
+      background:var(--superficie); color:var(--tinta);
+      padding:6px 11px;
+    }
+    .monitor-ctrl button:hover{background:var(--realce); border-color:var(--azul)}
+
+    .conduta{
+      display:block; width:100%; text-align:left;
+      font:inherit; font-size:.96rem; cursor:pointer;
+      background:var(--superficie); color:var(--tinta);
+      border:1px solid var(--borda);
+      border-radius:11px;
+      padding:12px 15px; margin-bottom:9px;
+    }
+    .conduta:hover{border-color:var(--azul); background:var(--realce)}
+
+    .feedback{
+      margin-top:12px; padding:14px 16px;
+      border-radius:10px; font-size:.94rem; display:none;
+    }
+    .feedback.ok{
+      display:block;
+      background:var(--realce);
+      border-left:5px solid var(--azul);
+    }
+    .feedback.erro{
+      display:block;
+      background:var(--verm-fundo);
+      border-left:5px solid var(--vermelho);
+    }
+
+    .registro{
+      font-size:.87rem; color:var(--suave);
+      margin:6px 0 0; padding-left:0; list-style:none;
+    }
+    .registro li{padding:5px 0; border-bottom:1px dotted var(--borda)}
+    .registro .piora{color:var(--vermelho); font-weight:700}
+    .registro .melhora{color:var(--azul); font-weight:700}
+
+    .vent-off{opacity:.6}
+    .aviso{
+      font-size:.86rem; background:var(--verm-fundo);
+      border-left:5px solid var(--vermelho);
+      padding:11px 13px; border-radius:0 10px 10px 0;
+      color:var(--tinta);
+    }
+    .linha-param{
+      display:grid; grid-template-columns:1fr auto;
+      gap:10px; align-items:center;
+      padding:8px 0; border-bottom:1px dotted var(--borda);
+    }
+    .linha-param label{font-size:.9rem}
+    .stepper{display:flex; align-items:center; gap:7px}
+    .stepper button{
+      width:36px; height:36px;
+      font:inherit; font-size:1.05rem; cursor:pointer;
+      border-radius:9px; border:1px solid var(--borda);
+      background:var(--superficie); color:var(--azul); font-weight:700;
+    }
+    .stepper button:hover{background:var(--realce); border-color:var(--azul)}
+    .stepper b{
+      min-width:80px; text-align:right;
+      font-variant-numeric:tabular-nums; font-size:1rem;
+      color:var(--tinta-forte);
+    }
+    .modos{display:flex; gap:9px; flex-wrap:wrap; margin-bottom:12px}
+    .modos button{
+      font:inherit; font-size:.86rem; cursor:pointer;
+      border-radius:10px; border:1px solid var(--borda);
+      background:var(--superficie); color:var(--tinta);
+      padding:8px 15px;
+    }
+    .modos button[aria-pressed="true"]{
+      background:var(--azul); color:#fff;
+      border-color:var(--azul); font-weight:700;
+    }
+    #cvVent{
+      display:block; width:100%; height:auto;
+      border-radius:10px; background:#060b14;
+      border:2px solid var(--azul);
+    }
+    .calc{
+      display:grid; grid-template-columns:repeat(2,1fr);
+      gap:9px; margin-top:12px;
+    }
+    .calc div{
+      background:var(--realce);
+      border:1px solid #c6dcee;
+      border-radius:10px; padding:9px 11px;
+    }
+    .calc small{
+      display:block; font-size:.7rem; letter-spacing:.08em;
+      text-transform:uppercase; color:var(--suave);
+    }
+    .calc b{
+      font-size:1.1rem; font-variant-numeric:tabular-nums;
+      color:var(--tinta-forte);
+    }
+    .alarmes-vent{
+      display:flex; flex-direction:column;
+      gap:7px; margin-top:12px;
+    }
+    .alarme{
+      font-size:.84rem; padding:8px 12px; border-radius:8px;
+      background:var(--vermelho); color:#fff; font-weight:700;
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *{transition:none!important; animation:none!important}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topo">
+    <div class="logo-box">
+      <svg viewBox="0 0 300 100" role="img" aria-label="HOSPESC — Hospital dos Pescadores">
+        <defs>
+          <linearGradient id="gH" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00a2e8"/>
+            <stop offset="100%" stop-color="#004a9d"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="#00a2e8" stroke-width="3.5" stroke-linecap="round">
+          <path d="M6 74 q9 -7 18 0 t18 0"/>
+          <path d="M6 82 q9 -7 18 0 t18 0"/>
+          <path d="M6 90 q9 -7 18 0 t18 0"/>
+        </g>
+        <g fill="url(#gH)">
+          <rect x="24" y="20" width="9" height="48" rx="3"/>
+          <rect x="56" y="20" width="9" height="48" rx="3"/>
+          <rect x="24" y="41" width="41" height="8" rx="3"/>
+        </g>
+        <circle cx="61" cy="25" r="12" fill="#d02026"/>
+        <path d="M61 19 v12 M55 25 h12" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        <text x="86" y="49" font-family="Verdana,Arial,sans-serif" font-size="30" font-weight="700" letter-spacing="1" fill="url(#gH)">HOSPESC</text>
+        <line x1="90" y1="61" x2="110" y2="61" stroke="#d02026" stroke-width="1.6"/>
+        <text x="116" y="65" font-family="Verdana,Arial,sans-serif" font-size="9.5" fill="#b31920">Hospital dos Pescadores</text>
+        <line x1="240" y1="61" x2="260" y2="61" stroke="#d02026" stroke-width="1.6"/>
+        <text x="86" y="82" font-family="Verdana,Arial,sans-serif" font-size="8.5" letter-spacing="1.4" fill="#004a9d">NEP · EDUCAÇÃO PERMANENTE</text>
+      </svg>
+    </div>
+    <div class="titulo-app">
+      <h1>Enfermagem em Urgência e Emergência</h1>
+      <p>NEP HOSPESC · Núcleo de Educação Permanente</p>
+    </div>
+  </div>
+
+  <div class="tools">
+    <button id="btnFonteMenos" class="faixa" aria-label="Diminuir tamanho da fonte">A−</button>
+    <span class="valor-fonte" id="valorFonte" aria-live="polite">18 px</span>
+    <button id="btnFonteMais" class="faixa" aria-label="Aumentar tamanho da fonte">A+</button>
+    <button id="btnLeitura" aria-pressed="false" aria-label="Ativar modo de leitura para dislexia">
+      Modo leitura fácil
+    </button>
+    <input id="busca" type="search" placeholder="Buscar no conteúdo…" aria-label="Buscar no conteúdo">
+  </div>
+
+  <nav id="tabs" role="tablist" aria-label="Abas de conteúdo"></nav>
+</header>
+
+<main id="conteudo">
+  <div class="cartao">
+    <h2>Carregando…</h2>
+    <p>Buscando o conteúdo no servidor.</p>
+  </div>
+</main>
+
+<footer>
+  NEP HOSPESC · Núcleo de Educação Permanente — Hospital dos Pescadores<br>
+  Conteúdo educacional. Não substitui protocolos institucionais nem julgamento clínico.
+  Confira sempre doses e condutas no protocolo da sua instituição.<br>
+  <span style="opacity:.75">index v3 · leitura clara · 04/12/2026</span>
+</footer>
+
+<script>
+window.onerror = function(msg, origem, linha){
+  var alvo = document.getElementById('conteudo');
+  if (!alvo) return false;
+  alvo.innerHTML = '<div class="cartao erro-box">'
+    + '<h2>Erro ao carregar o aplicativo</h2>'
+    + '<p>O navegador interrompeu a execução do código.</p>'
+    + '<code>' + msg + '</code>'
+    + '<code>Linha: ' + linha + '</code>'
+    + '</div>';
+  return false;
+};
+</script>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- armazenamento com reserva ---------- */
+var memoria = (function(){
+  try {
+    var t = '__nep_teste__';
+    window.localStorage.setItem(t, '1');
+    window.localStorage.removeItem(t);
+    return window.localStorage;
+  } catch (erro) {
+    var guardado = {};
+    return {
+      getItem: function(k){
+        return Object.prototype.hasOwnProperty.call(guardado, k) ? guardado[k] : null;
+      },
+      setItem: function(k, v){ guardado[k] = String(v); },
+      removeItem: function(k){ delete guardado[k]; }
+    };
+  }
+})();
+
+var DADOS = null;
+var animId = null;
+var raiz = document.documentElement;
+var reducaoMovimento = false;
+try {
+  reducaoMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+} catch (e) {}
+
+/* ---------- preferências: fonte e modo leitura ---------- */
+var FONTE_MIN = 16;
+var FONTE_MAX = 26;
+var fontePx = Number(memoria.getItem('nep_fonte') || 18);
+if (!fontePx || fontePx < FONTE_MIN || fontePx > FONTE_MAX) fontePx = 18;
+
+var leituraFacil = memoria.getItem('nep_leitura') === 'facil';
+
+function aplicarFonte(){
+  raiz.style.setProperty('--fs', fontePx + 'px');
+  var etiqueta = document.getElementById('valorFonte');
+  if (etiqueta) etiqueta.textContent = fontePx + ' px';
+  memoria.setItem('nep_fonte', fontePx);
+}
+
+function aplicarLeitura(){
+  raiz.setAttribute('data-leitura', leituraFacil ? 'facil' : 'normal');
+  var botao = document.getElementById('btnLeitura');
+  if (botao) botao.setAttribute('aria-pressed', leituraFacil ? 'true' : 'false');
+  memoria.setItem('nep_leitura', leituraFacil ? 'facil' : 'normal');
+}
+
+function ligarPreferencias(){
+  var mais = document.getElementById('btnFonteMais');
+  var menos = document.getElementById('btnFonteMenos');
+  var leitura = document.getElementById('btnLeitura');
+
+  if (mais) mais.onclick = function(){
+    fontePx = Math.min(FONTE_MAX, fontePx + 2);
+    aplicarFonte();
+  };
+  if (menos) menos.onclick = function(){
+    fontePx = Math.max(FONTE_MIN, fontePx - 2);
+    aplicarFonte();
+  };
+  if (leitura) leitura.onclick = function(){
+    leituraFacil = !leituraFacil;
+    aplicarLeitura();
+  };
+
+  aplicarFonte();
+  aplicarLeitura();
+}
+
+/* ---------- histórico protegido ---------- */
+function trocarHash(id){
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+}
+function lerHash(){
+  try { return String(location.hash || '').replace('#',''); } catch (e) { return ''; }
+}
+
+/* ---------- erro visível ---------- */
+function mostrarErro(titulo, detalhe){
+  var main = document.getElementById('conteudo');
+  if (!main) return;
+  main.innerHTML = '<div class="cartao erro-box">'
+    + '<h2>' + titulo + '</h2>'
+    + '<code>' + (detalhe || 'sem detalhe') + '</code>'
+    + '<h3>O que verificar</h3>'
+    + '<ul>'
+    + '<li>Os arquivos Code, Conteudo1, Conteudo2, Conteudo3 e Simulador existem e estão salvos</li>'
+    + '<li>O arquivo HTML se chama exatamente <b>index</b></li>'
+    + '<li>A implantação foi refeita com <b>Nova versão</b></li>'
+    + '</ul></div>';
+}
+
+/* ---------- abas ---------- */
+function montarAbas(){
+  var nav = document.getElementById('tabs');
+  if (!nav) return;
+  var lista = [{ id:'inicio', titulo:'Início', icone:'🏠' }]
+    .concat(DADOS.abas || [])
+    .concat([
+      { id:'questoes',  titulo:'Questões',       icone:'📝' },
+      { id:'casos',     titulo:'Casos Clínicos', icone:'🩺' },
+      { id:'simulador', titulo:'Simulador',      icone:'🖥️' },
+      { id:'mapas',     titulo:'Mapas Mentais',  icone:'🗺️' }
+    ]);
+  nav.innerHTML = '';
+  lista.forEach(function(aba, i){
+    var b = document.createElement('button');
+    b.textContent = aba.icone + ' ' + aba.titulo;
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    b.setAttribute('data-alvo', aba.id);
+    b.onclick = function(){ abrirAba(aba.id); };
+    nav.appendChild(b);
+  });
+  abrirAba(lerHash() || 'inicio');
+}
+
+function abrirAba(id){
+  if (animId){ cancelAnimationFrame(animId); animId = null; }
+  var botoes = document.querySelectorAll('#tabs button');
+  Array.prototype.forEach.call(botoes, function(b){
+    b.setAttribute('aria-selected', b.getAttribute('data-alvo') === id ? 'true' : 'false');
+  });
+  trocarHash(id);
+  var main = document.getElementById('conteudo');
+  if (!main) return;
+  main.innerHTML = '';
+
+  var mapa = {
+    inicio: renderInicio, questoes: renderQuestoes, casos: renderCasos,
+    simulador: renderSimulador, mapas: renderMapas
+  };
+  if (mapa[id]){ mapa[id](main); return; }
+
+  var aba = null;
+  (DADOS.abas || []).forEach(function(a){ if (a.id === id) aba = a; });
+  if (aba) renderTemas(main, aba);
+}
+
+/* ---------- início ---------- */
+function renderInicio(main){
+  var marca = DADOS.marca || {};
+  var h = document.createElement('h2');
+  h.textContent = 'Painel de estudos';
+  main.appendChild(h);
+
+  var p = document.createElement('div');
+  p.className = 'cartao';
+  p.innerHTML = '<p><strong>' + (marca.titulo || 'Enfermagem em Urgência e Emergência') + '</strong></p>'
+    + '<p>' + (marca.subtitulo || 'Material didático do NEP HOSPESC') + '</p>'
+    + '<p class="refs">' + (marca.aviso || 'Conteúdo educacional do NEP HOSPESC.') + '</p>';
+  main.appendChild(p);
+
+  var contagem = document.createElement('div');
+  contagem.className = 'cartao';
+  contagem.innerHTML = '<p><strong>Conteúdo carregado</strong></p>'
+    + '<p>' + (DADOS.abas || []).length + ' abas temáticas · '
+    + (DADOS.questoes || []).length + ' questões · '
+    + (DADOS.casos || []).length + ' casos clínicos · '
+    + (DADOS.mapas || []).length + ' mapas mentais · '
+    + ((DADOS.simulador && DADOS.simulador.casos) ? DADOS.simulador.casos.length : 0) + ' casos no simulador</p>'
+    + '<p class="refs">Atualizado em ' + (DADOS.atualizadoEm || '—') + '</p>';
+  main.appendChild(contagem);
+
+  var dica = document.createElement('div');
+  dica.className = 'cartao';
+  dica.innerHTML = '<p><strong>Precisa de leitura mais confortável?</strong></p>'
+    + '<p>Use <b>Modo leitura fácil</b> no topo da página: o texto ganha mais espaço entre linhas, '
+    + 'letras e palavras, e a linha fica mais curta. Combine com os botões <b>A−</b> e <b>A+</b> '
+    + 'para ajustar o tamanho.</p>';
+  main.appendChild(dica);
+
+  (DADOS.abas || []).forEach(function(aba){
+    var c = document.createElement('div');
+    c.className = 'cartao';
+    var qtd = (aba.temas || []).length;
+    c.innerHTML = '<span class="selo">' + aba.icone + ' ' + aba.titulo + '</span>'
+      + '<p>' + qtd + ' tema(s) disponível(is)</p>';
+    var b = document.createElement('button');
+    b.className = 'btn ghost';
+    b.textContent = 'Estudar ' + aba.titulo;
+    b.onclick = function(){ abrirAba(aba.id); };
+    c.appendChild(b);
+    main.appendChild(c);
+  });
+}
+
+/* ---------- temas ---------- */
+function renderTemas(main, aba){
+  var h = document.createElement('h2');
+  h.textContent = aba.icone + ' ' + aba.titulo;
+  main.appendChild(h);
+  (aba.temas || []).forEach(function(t){
+    var c = document.createElement('div');
+    c.className = 'cartao';
+    var ul = (t.itens || []).map(function(i){ return '<li>' + i + '</li>'; }).join('');
+    c.innerHTML = '<h3>' + t.titulo + '</h3><ul>' + ul + '</ul>'
+      + (t.refs ? '<div class="refs"><strong>Referências:</strong> ' + t.refs + '</div>' : '');
+    main.appendChild(c);
+  });
+}
+
+/* ---------- questões ---------- */
+function renderQuestoes(main){
+  var acertos = Number(memoria.getItem('nep_placar') || 0);
+  var respondidas = Number(memoria.getItem('nep_respondidas') || 0);
+
+  main.innerHTML = '<h2>📝 Questões de concurso</h2>'
+    + '<p class="placar" id="placarQ">Acertos: ' + acertos + ' de ' + respondidas + '</p>';
+
+  (DADOS.questoes || []).forEach(function(q){
+    var c = document.createElement('div');
+    c.className = 'cartao';
+    var alts = (q.alternativas || []).map(function(a, i){
+      return '<button class="alt" data-q="' + q.id + '" data-i="' + i + '">'
+        + String.fromCharCode(65 + i) + ') ' + a + '</button>';
+    }).join('');
+    c.innerHTML = '<p><strong>' + q.id + '.</strong> ' + q.enunciado + '</p>' + alts
+      + '<button class="btn ghost" data-ver="' + q.id + '">Ver resposta</button>'
+      + '<div class="gabarito" id="gab' + q.id + '">'
+      + '<p><strong>Gabarito:</strong> ' + String.fromCharCode(65 + q.correta) + '</p>'
+      + '<p>' + q.comentario + '</p><div class="refs">' + q.ref + '</div></div>';
+    main.appendChild(c);
+  });
+
+  Array.prototype.forEach.call(main.querySelectorAll('.alt'), function(b){
+    b.onclick = function(){
+      var q = null;
+      (DADOS.questoes || []).forEach(function(x){
+        if (String(x.id) === b.getAttribute('data-q')) q = x;
+      });
+      if (!q || b.parentElement.getAttribute('data-respondida')) return;
+      b.parentElement.setAttribute('data-respondida', '1');
+
+      var escolha = Number(b.getAttribute('data-i'));
+      b.classList.add(escolha === q.correta ? 'certa' : 'errada');
+      if (escolha !== q.correta){
+        var irmaos = b.parentElement.querySelectorAll('.alt');
+        if (irmaos[q.correta]) irmaos[q.correta].classList.add('certa');
+      }
+
+      var a = Number(memoria.getItem('nep_placar') || 0);
+      var r = Number(memoria.getItem('nep_respondidas') || 0);
+      r = r + 1;
+      if (escolha === q.correta) a = a + 1;
+      memoria.setItem('nep_placar', a);
+      memoria.setItem('nep_respondidas', r);
+
+      var pl = document.getElementById('placarQ');
+      if (pl) pl.textContent = 'Acertos: ' + a + ' de ' + r;
+      var g = document.getElementById('gab' + q.id);
+      if (g) g.classList.add('show');
+    };
+  });
+
+  Array.prototype.forEach.call(main.querySelectorAll('[data-ver]'), function(b){
+    b.onclick = function(){
+      var g = document.getElementById('gab' + b.getAttribute('data-ver'));
+      if (g) g.classList.toggle('show');
+    };
+  });
+}
+
+/* ---------- casos ---------- */
+function renderCasos(main){
+  main.innerHTML = '<h2>🩺 Casos clínicos</h2>';
+  (DADOS.casos || []).forEach(function(caso, ci){
+    var c = document.createElement('div');
+    c.className = 'cartao';
+    var html = '<h3>' + caso.titulo + '</h3><p>' + caso.apresentacao + '</p>';
+    (caso.perguntas || []).forEach(function(p, i){
+      var id = 'r' + ci + '_' + i;
+      html += '<p><strong>Pergunta ' + (i + 1) + ':</strong> ' + p.q + '</p>'
+        + '<button class="btn ghost" data-toggle="' + id + '">Ver resposta</button>'
+        + '<div class="gabarito" id="' + id + '"><p>' + p.r + '</p></div>';
+    });
+    html += '<div class="refs"><strong>Desfecho:</strong> ' + caso.desfecho + '</div>';
+    c.innerHTML = html;
+    main.appendChild(c);
+  });
+  Array.prototype.forEach.call(main.querySelectorAll('[data-toggle]'), function(b){
+    b.onclick = function(){
+      var alvo = document.getElementById(b.getAttribute('data-toggle'));
+      if (alvo) alvo.classList.toggle('show');
+    };
+  });
+}
+
+/* ---------- mapas ---------- */
+function renderMapas(main){
+  main.innerHTML = '<h2>🗺️ Mapas mentais</h2>';
+  (DADOS.mapas || []).forEach(function(m){
+    var c = document.createElement('div');
+    c.className = 'cartao';
+    var html = '<h3>' + m.titulo + '</h3><div class="mapa">';
+    (m.ramos || []).forEach(function(r){
+      html += '<div class="ramo"><strong>' + r.nome + '</strong><span>'
+        + (r.filhos || []).join(' · ') + '</span></div>';
+    });
+    html += '</div>';
+    c.innerHTML = html;
+    main.appendChild(c);
+  });
+}
+
+/* ---------- simulador ---------- */
+var S = {
+  casoIdx: 0, etapaIdx: 0, minutos: 0, erros: 0,
+  sinais: null, alvo: null, ritmo: 'sinusal',
+  intubado: false, encerrado: false, log: [], feedback: null,
+  modoAula: false, pausado: reducaoMovimento, silenciado: false,
+  vent: { modo:'VCV', vt:420, fr:16, peep:5, fio2:40, ps:10, ie:'1:2', trigger:2 }
+};
+
+function copiar(o){
+  var r = {};
+  for (var k in o){ if (Object.prototype.hasOwnProperty.call(o, k)) r[k] = o[k]; }
+  return r;
+}
+
+function casoAtual(){ return DADOS.simulador.casos[S.casoIdx]; }
+
+function iniciarCaso(idx){
+  var c = DADOS.simulador.casos[idx];
+  S.casoIdx = idx;
+  S.etapaIdx = 0; S.minutos = 0; S.erros = 0; S.encerrado = false;
+  S.sinais = copiar(c.sinaisIniciais);
+  S.alvo = copiar(c.sinaisIniciais);
+  S.ritmo = c.ritmoInicial;
+  S.intubado = !!c.intubado;
+  S.log = []; S.feedback = null;
+  S.vent.vt = Math.round(6 * c.pesoPredito / 20) * 20;
+  S.vent.peep = 5; S.vent.fio2 = 40; S.vent.fr = 16; S.vent.ps = 10;
+  S.vent.modo = 'VCV'; S.vent.ie = '1:2'; S.vent.trigger = 2;
+}
+
+function renderSimulador(main){
+  var sim = DADOS.simulador;
+  if (!sim || !sim.casos || !sim.casos.length){
+    main.innerHTML = '<h2>Simulador</h2><div class="cartao erro-box">'
+      + '<p>Os dados do simulador não chegaram do servidor.</p>'
+      + '<p>O arquivo <b>Simulador</b> provavelmente não foi salvo.</p></div>';
+    return;
+  }
+  if (!S.sinais) iniciarCaso(0);
+
+  main.innerHTML =
+    '<h2>🖥️ Simulador clínico</h2>'
+    + '<div class="cartao">'
+    +   '<div class="casos-sel" id="casosSel"></div>'
+    +   '<div class="barra-sim">'
+    +     '<span>⏱ Tempo simulado: <b id="relogio">00:00</b></span>'
+    +     '<label><input type="checkbox" id="modoAula"' + (S.modoAula ? ' checked' : '') + '> Modo aula</label>'
+    +     '<button class="btn ghost" id="btnReiniciar" style="margin:0">Reiniciar caso</button>'
+    +   '</div>'
+    + '</div>'
+    + '<div class="grid-sim">'
+    +   '<div class="col-esq">'
+    +     '<div class="cartao" id="painelCaso"></div>'
+    +     '<div class="cartao" id="painelCondutas"></div>'
+    +     '<div class="cartao" id="painelRegistro"></div>'
+    +   '</div>'
+    +   '<div class="col-dir col-monitor">'
+    +     '<div class="cartao">'
+    +       '<div class="tela-monitor">'
+    +         '<div class="faixa-alarme" id="faixaAlarme"><span id="nomeRitmo">—</span><span id="textoAlarme"></span></div>'
+    +         '<canvas id="cvMonitor" aria-label="Monitor cardíaco simulado"></canvas>'
+    +         '<div class="vitais" id="vitais"></div>'
+    +       '</div>'
+    +       '<div class="monitor-ctrl">'
+    +         '<button id="btnPausar">' + (S.pausado ? '▶ Retomar traçado' : '⏸ Pausar traçado') + '</button>'
+    +         '<button id="btnSilenciar">🔇 Silenciar alarme</button>'
+    +       '</div>'
+    +     '</div>'
+    +     '<div class="cartao" id="painelVent"></div>'
+    +   '</div>'
+    + '</div>';
+
+  var sel = document.getElementById('casosSel');
+  sim.casos.forEach(function(c, i){
+    var b = document.createElement('button');
+    b.className = 'caso-btn';
+    b.textContent = c.titulo;
+    b.setAttribute('aria-pressed', i === S.casoIdx ? 'true' : 'false');
+    b.onclick = function(){
+      iniciarCaso(i);
+      renderSimulador(document.getElementById('conteudo'));
+    };
+    sel.appendChild(b);
+  });
+
+  var chk = document.getElementById('modoAula');
+  if (chk) chk.onchange = function(e){ S.modoAula = e.target.checked; desenharCondutas(); };
+
+  var rein = document.getElementById('btnReiniciar');
+  if (rein) rein.onclick = function(){
+    iniciarCaso(S.casoIdx);
+    renderSimulador(document.getElementById('conteudo'));
+  };
+
+  var pausar = document.getElementById('btnPausar');
+  if (pausar) pausar.onclick = function(){
+    S.pausado = !S.pausado;
+    this.textContent = S.pausado ? '▶ Retomar traçado' : '⏸ Pausar traçado';
+  };
+
+  var sil = document.getElementById('btnSilenciar');
+  if (sil) sil.onclick = function(){
+    S.silenciado = !S.silenciado;
+    this.textContent = S.silenciado ? '🔊 Reativar alarme' : '🔇 Silenciar alarme';
+    atualizarFaixaAlarme();
+  };
+
+  desenharCaso();
+  desenharCondutas();
+  desenharRegistro();
+  desenharVitais();
+  desenharVentilador();
+  atualizarRelogio();
+  atualizarFaixaAlarme();
+  iniciarAnimacao();
+}
+
+function desenharCaso(){
+  var c = casoAtual();
+  var el = document.getElementById('painelCaso');
+  if (!el) return;
+  el.innerHTML = '<h3>' + c.titulo + '</h3>'
+    + '<p>' + c.resumo + '</p>'
+    + '<p class="refs">Peso predito: ' + c.pesoPredito + ' kg · Volume corrente alvo de '
+    + Math.round(6 * c.pesoPredito) + ' mL (6 mL/kg)</p>';
+}
+
+function desenharCondutas(){
+  var c = casoAtual();
+  var el = document.getElementById('painelCondutas');
+  if (!el) return;
+
+  if (S.encerrado){
+    el.innerHTML = '<h3>Desfecho</h3><p>' + c.desfecho + '</p>'
+      + '<p class="placar">' + classificacao() + '</p>'
+      + '<p class="refs">Tempo simulado: ' + S.minutos + ' min · Erros: ' + S.erros + '</p>';
+    return;
+  }
+
+  var etapa = c.etapas[S.etapaIdx];
+  var html = '<h3>Etapa ' + (S.etapaIdx + 1) + ' de ' + c.etapas.length + '</h3>'
+    + '<p><strong>' + etapa.pergunta + '</strong></p>';
+
+  if (S.modoAula){
+    html += '<p class="refs">💡 Priorize sempre o risco imediato de morte antes das condutas secundárias.</p>';
+  }
+
+  etapa.condutas.forEach(function(cd, i){
+    html += '<button class="conduta" data-c="' + i + '">' + cd.rotulo + '</button>';
+  });
+
+  html += '<div class="feedback' + (S.feedback ? ' ' + S.feedback.tipo : '') + '">'
+    + (S.feedback ? S.feedback.texto : '') + '</div>';
+
+  el.innerHTML = html;
+
+  Array.prototype.forEach.call(el.querySelectorAll('.conduta'), function(b){
+    b.onclick = function(){ escolher(Number(b.getAttribute('data-c'))); };
+  });
+}
+
+function escolher(i){
+  var c = casoAtual();
+  var etapa = c.etapas[S.etapaIdx];
+  var cd = etapa.condutas[i];
+  if (!cd) return;
+
+  S.minutos = S.minutos + (DADOS.simulador.minutosPorAcao || 1);
+  S.alvo = copiar(cd.sinais);
+  S.ritmo = cd.ritmo || S.ritmo;
+
+  if (cd.correta){
+    S.log.push({ min: S.minutos, texto: cd.rotulo, efeito: 'melhora' });
+    S.feedback = { tipo: 'ok', texto: '✅ ' + cd.comentario };
+    if (/intuba|via a[ée]rea definitiva/i.test(cd.rotulo)) S.intubado = true;
+    S.etapaIdx = S.etapaIdx + 1;
+    if (S.etapaIdx >= c.etapas.length) S.encerrado = true;
+  } else {
+    S.erros = S.erros + 1;
+    S.log.push({ min: S.minutos, texto: cd.rotulo, efeito: 'piora' });
+    S.feedback = { tipo: 'erro', texto: '⚠️ ' + cd.comentario };
+  }
+
+  desenharCondutas();
+  desenharRegistro();
+  desenharVentilador();
+  atualizarRelogio();
+  atualizarFaixaAlarme();
+}
+
+function classificacao(){
+  if (S.erros === 0) return '🏅 Conduta segura — nenhum erro.';
+  if (S.erros <= 2) return '✅ Precisou de correção — revise as etapas com erro.';
+  return '⚠️ Risco ao paciente — refaça o caso antes de considerar o tema dominado.';
+}
+
+function desenharRegistro(){
+  var el = document.getElementById('painelRegistro');
+  if (!el) return;
+  if (!S.log.length){
+    el.innerHTML = '<h3>Registro de condutas</h3><p class="refs">Nenhuma conduta registrada.</p>';
+    return;
+  }
+  var html = '<h3>Registro de condutas</h3><ul class="registro">';
+  S.log.forEach(function(l){
+    html += '<li><b>' + (l.min < 10 ? '0' + l.min : l.min) + ' min</b> · ' + l.texto
+      + ' <span class="' + l.efeito + '">(' + (l.efeito === 'melhora' ? 'melhora' : 'piora') + ')</span></li>';
+  });
+  el.innerHTML = html + '</ul>';
+}
+
+function atualizarRelogio(){
+  var el = document.getElementById('relogio');
+  if (!el) return;
+  el.textContent = (S.minutos < 10 ? '0' + S.minutos : S.minutos) + ':00';
+}
+
+function desenharVitais(){
+  var el = document.getElementById('vitais');
+  if (!el || !S.sinais) return;
+  var v = S.sinais;
+  el.innerHTML =
+      vital('FC', 'bpm', Math.round(v.fc), 'ecg', v.fc === 0 || v.fc > 130 || v.fc < 45)
+    + vital('PA', 'mmHg', Math.round(v.pas) + '/' + Math.round(v.pad), 'plet', v.pas < 90)
+    + vital('SpO₂', '%', Math.round(v.spo2), 'plet', v.spo2 < 92)
+    + vital('FR', 'irpm', Math.round(v.fr), 'capno', v.fr < 8 || v.fr > 28)
+    + vital('Temp', '°C', Number(v.temp).toFixed(1), 'capno', v.temp > 38.5 || v.temp < 35)
+    + vital('EtCO₂', 'mmHg', Math.round(v.etco2), 'capno', v.etco2 < 25 || v.etco2 > 50);
+}
+
+function vital(rot, un, val, classe, fora){
+  return '<div class="vital ' + classe + (fora ? ' fora' : '') + '">'
+    + '<small>' + rot + ' · ' + un + '</small><b>' + val + '</b></div>';
+}
+
+var NOMES_RITMO = {
+  sinusal: 'RITMO SINUSAL', taquisinusal: 'TAQUICARDIA SINUSAL',
+  bradisinusal: 'BRADICARDIA SINUSAL', fibrilacao_atrial: 'FIBRILAÇÃO ATRIAL',
+  tv: 'TAQUICARDIA VENTRICULAR', fv: 'FIBRILAÇÃO VENTRICULAR',
+  assistolia: 'ASSISTOLIA', aesp: 'AESP', agonal: 'RITMO AGÔNICO'
+};
+
+function atualizarFaixaAlarme(){
+  var nome = document.getElementById('nomeRitmo');
+  var txt = document.getElementById('textoAlarme');
+  var faixa = document.getElementById('faixaAlarme');
+  if (!nome || !txt || !faixa || !S.sinais) return;
+
+  nome.textContent = NOMES_RITMO[S.ritmo] || '—';
+  var v = S.sinais;
+  var avisos = [];
+  if (S.ritmo === 'fv') avisos.push('FV — DESFIBRILAR');
+  if (S.ritmo === 'assistolia') avisos.push('ASSISTOLIA — RCP');
+  if (S.ritmo === 'tv' && v.fc > 150) avisos.push('TV INSTÁVEL');
+  if (v.fc === 0) avisos.push('SEM PULSO');
+  if (v.spo2 < 90) avisos.push('SpO₂ BAIXA');
+  if (v.pas < 90) avisos.push('HIPOTENSÃO');
+  if (v.fc > 0 && v.fc < 45) avisos.push('BRADICARDIA');
+  if (v.fr < 8) avisos.push('APNEIA');
+
+  txt.textContent = S.silenciado ? '🔇 alarme silenciado' : avisos.join(' · ');
+  faixa.classList.toggle('alerta', avisos.length > 0 && !S.silenciado);
+}
+
+var cvMon = null, ctxMon = null, cvVen = null, ctxVen = null;
+
+function ajustarCanvas(cv, alturaCss){
+  var dpr = window.devicePixelRatio || 1;
+  var larguraCss = cv.clientWidth || 720;
+  cv.style.height = alturaCss + 'px';
+  cv.width = Math.round(larguraCss * dpr);
+  cv.height = Math.round(alturaCss * dpr);
+  var ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return ctx;
+}
+
+function sincronizarCanvas(){
+  var m = document.getElementById('cvMonitor');
+  if (m !== cvMon){
+    cvMon = m;
+    ctxMon = m ? ajustarCanvas(m, 330) : null;
+  }
+  var v = document.getElementById('cvVent');
+  if (v !== cvVen){
+    cvVen = v;
+    ctxVen = v ? ajustarCanvas(v, 190) : null;
+  }
+}
+
+function iniciarAnimacao(){
+  sincronizarCanvas();
+  var ultimo = performance.now();
+  var faseEcg = 0, faseVent = 0;
+
+  function frame(agora){
+    var dt = Math.min((agora - ultimo) / 1000, 0.05);
+    ultimo = agora;
+
+    if (S.sinais && S.alvo){
+      ['fc','pas','pad','spo2','fr','temp','etco2'].forEach(function(k){
+        if (typeof S.alvo[k] !== 'number') return;
+        S.sinais[k] = S.sinais[k] + (S.alvo[k] - S.sinais[k]) * Math.min(1, dt * 2.2);
+      });
+    }
+
+    if (!S.pausado){ faseEcg += dt; faseVent += dt; }
+
+    sincronizarCanvas();
+    if (ctxMon && cvMon) desenharMonitor(ctxMon, cvMon, faseEcg);
+    if (ctxVen && cvVen) desenharVentiladorCurvas(ctxVen, cvVen, faseVent);
+
+    desenharVitais();
+    animId = requestAnimationFrame(frame);
+  }
+  animId = requestAnimationFrame(frame);
+}
+
+function ecgAmostra(ritmo, t){
+  function g(c, w, a){ return a * Math.exp(-Math.pow((t - c) / w, 2)); }
+  switch (ritmo){
+    case 'sinusal': case 'taquisinusal': case 'bradisinusal':
+      return g(0.12,0.022,0.13) + g(0.205,0.010,-0.15) + g(0.245,0.011,1.0)
+           + g(0.285,0.012,-0.26) + g(0.52,0.055,0.27);
+    case 'fibrilacao_atrial':
+      return 0.05*Math.sin(t*Math.PI*26) + g(0.245,0.011,1.0)
+           + g(0.285,0.012,-0.24) + g(0.50,0.05,0.22);
+    case 'tv':
+      return g(0.20,0.085,1.0) + g(0.55,0.10,-0.55) + g(0.80,0.07,0.32);
+    case 'fv':
+      return 0.55*Math.sin(t*Math.PI*8) + 0.35*Math.sin(t*Math.PI*19 + 1.3)
+           + 0.20*Math.sin(t*Math.PI*31 + 0.7);
+    case 'assistolia':
+      return 0.02*Math.sin(t*Math.PI*6);
+    case 'aesp': case 'agonal':
+      return g(0.20,0.030,0.55) + g(0.60,0.040,0.32);
+    default:
+      return 0;
+  }
+}
+
+function desenharMonitor(ctx, cv, fase){
+  var W = cv.clientWidth || 720;
+  var H = 330;
+  ctx.fillStyle = '#060b14';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = 'rgba(90,140,180,.14)';
+  ctx.lineWidth = 1;
+  for (var gx = 0; gx < W; gx += 28){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+  for (var gy = 0; gy < H; gy += 28){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+
+  var faixas = [
+    { topo: 6,        altura: H*0.50, cor:'#37c47f', tipo:'ecg' },
+    { topo: H*0.54,   altura: H*0.20, cor:'#3fa9e0', tipo:'plet' },
+    { topo: H*0.78,   altura: H*0.20, cor:'#f0a72b', tipo:'capno' }
+  ];
+
+  var fc = Math.max(20, S.sinais.fc || 70);
+  var ciclo = 60 / fc;
+  var ciclosVisiveis = (S.ritmo === 'fv') ? 6 : 3;
+  var faseCiclo = (fase / ciclo) % 1;
+
+  faixas.forEach(function(f){
+    ctx.strokeStyle = f.cor;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (var x = 0; x <= W; x += 1){
+      var p = faseCiclo + (x / W) * ciclosVisiveis;
+      if (S.ritmo === 'fibrilacao_atrial') p += 0.16 * Math.sin(p * 7.1);
+      var tt = p - Math.floor(p);
+      var valor;
+
+      if (f.tipo === 'ecg'){
+        valor = ecgAmostra(S.ritmo, tt);
+      } else if (f.tipo === 'plet'){
+        var v = (tt < 0.35)
+          ? Math.pow(Math.sin(Math.PI * (tt / 0.35)), 0.8)
+          : Math.pow(Math.max(0, 1 - (tt - 0.35) / 0.55), 1.4);
+        v += 0.06 * Math.sin(tt * Math.PI * 6);
+        valor = v * 0.85 * (S.sinais.spo2 / 100);
+        if (S.ritmo === 'assistolia' || S.ritmo === 'fv') valor = 0.08 * Math.sin(tt * Math.PI * 4);
+      } else {
+        var et = Math.max(0, S.sinais.etco2 || 30) / 40;
+        var cc;
+        if (tt < 0.30){
+          cc = 0;
+        } else {
+          var u = (tt - 0.30) / 0.70;
+          cc = (u < 0.12) ? (u / 0.12) * 0.9 : 0.9 + 0.06 * u;
+        }
+        valor = cc * et * 0.9;
+        if (S.ritmo === 'assistolia' || S.ritmo === 'fv') valor = 0.02;
+      }
+
+      var meio = f.topo + f.altura / 2;
+      var y = meio - valor * (f.altura / 2) * 0.92;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  });
+}
+
+function calcVent(p, peso){
+  var ie = parseFloat(String(p.ie).split(':')[1]) || 2;
+  var cicloSeg = 60 / Math.max(6, p.fr);
+  var ti = cicloSeg / (1 + ie);
+  var fluxo = (p.vt / 1000) / Math.max(0.2, ti);
+  var cstat = 40;
+  var plato = p.peep + (p.vt / cstat);
+  var pico = plato + 10 * fluxo;
+  var ve = (p.vt * p.fr) / 1000;
+  var etco2 = Math.max(15, Math.min(60, 40 - (ve - 7) * 2));
+  return { pico:pico, plato:plato, cstat:cstat, fluxo:fluxo, ti:ti, ve:ve,
+           etco2:etco2, alvo: 6 * peso };
+}
+
+function linhaParam(rot, chave, valor, un, min, max, passo){
+  return '<div class="linha-param"><label>' + rot + '</label>'
+    + '<div class="stepper">'
+    + '<button data-param="' + chave + '" data-passo="-' + passo + '" data-min="' + min + '" data-max="' + max
+    + '" aria-label="Diminuir ' + rot + '">−</button>'
+    + '<b>' + valor + ' ' + un + '</b>'
+    + '<button data-param="' + chave + '" data-passo="' + passo + '" data-min="' + min + '" data-max="' + max
+    + '" aria-label="Aumentar ' + rot + '">+</button></div></div>';
+}
+
+function desenharVentilador(){
+  var el = document.getElementById('painelVent');
+  if (!el) return;
+
+  var caso = casoAtual();
+  var desativado = !S.intubado;
+  var html = '<h3>🫁 Ventilador mecânico</h3>';
+
+  if (desativado){
+    html += '<p class="aviso">Disponível após intubação. Neste caso o paciente ainda não tem via aérea definitiva.</p>';
+  }
+
+  html += '<div class="modos" role="group" aria-label="Modo ventilatório">';
+  ['VCV','PCV','PSV'].forEach(function(m){
+    html += '<button data-modo="' + m + '" aria-pressed="' + (S.vent.modo === m) + '">' + m + '</button>';
+  });
+  html += '</div>';
+
+  html += linhaParam('Volume corrente', 'vt', S.vent.vt, 'mL', 300, 700, 20);
+  html += linhaParam('Frequência respiratória', 'fr', S.vent.fr, 'irpm', 8, 30, 1);
+  html += linhaParam('PEEP', 'peep', S.vent.peep, 'cmH₂O', 0, 15, 1);
+  html += linhaParam('FiO₂', 'fio2', S.vent.fio2, '%', 21, 100, 5);
+  html += linhaParam('Pressão de suporte', 'ps', S.vent.ps, 'cmH₂O', 5, 20, 1);
+  html += '<div class="linha-param"><label>Relação I:E</label><div class="stepper">'
+    + '<button data-ie="-1" aria-label="Relação I:E anterior">−</button>'
+    + '<b>' + S.vent.ie + '</b>'
+    + '<button data-ie="1" aria-label="Próxima relação I:E">+</button></div></div>';
+  html += linhaParam('Sensibilidade (trigger)', 'trigger', S.vent.trigger, 'cmH₂O', 1, 5, 1);
+
+  html += '<canvas id="cvVent" aria-label="Curvas de pressão e fluxo do ventilador"></canvas>';
+
+  var calc = calcVent(S.vent, caso.pesoPredito);
+  html += '<div class="calc">'
+    + '<div><small>Pressão de pico</small><b>' + calc.pico.toFixed(0) + ' cmH₂O</b></div>'
+    + '<div><small>Pressão de platô</small><b>' + calc.plato.toFixed(0) + ' cmH₂O</b></div>'
+    + '<div><small>Complacência estática</small><b>' + calc.cstat.toFixed(0) + ' mL/cmH₂O</b></div>'
+    + '<div><small>Volume corrente</small><b>' + S.vent.vt + ' mL</b></div>'
+    + '<div><small>Volume minuto</small><b>' + calc.ve.toFixed(1) + ' L/min</b></div>'
+    + '<div><small>EtCO₂ estimado</small><b>' + calc.etco2.toFixed(0) + ' mmHg</b></div>'
+    + '</div>';
+
+  var alarmes = [];
+  ((DADOS.simulador && DADOS.simulador.alarmesVentilador) || []).forEach(function(a){
+    var valor;
+    if (a.parametro === 'pressaoPico') valor = calc.pico;
+    else if (a.parametro === 'volumeCorrente') valor = S.vent.vt;
+    else if (a.parametro === 'fr') valor = S.vent.fr;
+    else if (a.parametro === 'fio2') valor = S.vent.fio2;
+    if (valor === undefined) return;
+    if (a.tipo === 'alta' && valor > a.limite) alarmes.push(a.texto);
+    if (a.tipo === 'baixa' && valor < a.limite) alarmes.push(a.texto);
+  });
+  if (alarmes.length){
+    html += '<div class="alarmes-vent">';
+    alarmes.forEach(function(t){ html += '<div class="alarme">🚨 ' + t + '</div>'; });
+    html += '</div>';
+  }
+
+  html += '<div class="refs">Alvo de ventilação protetora para ' + caso.pesoPredito + ' kg: '
+    + calc.alvo.toFixed(0) + ' mL (6 mL/kg). Pico, platô e complacência são estimativas de um '
+    + 'modelo didático simplificado, não leitura de equipamento real.</div>';
+
+  html += '<h3>Referência rápida</h3><ul>';
+  ((DADOS.simulador && DADOS.simulador.referenciaVentilacao) || []).forEach(function(r){
+    html += '<li>' + r + '</li>';
+  });
+  html += '</ul>';
+
+  el.innerHTML = html;
+  el.classList.toggle('vent-off', desativado);
+
+  Array.prototype.forEach.call(el.querySelectorAll('[data-modo]'), function(b){
+    b.onclick = function(){ S.vent.modo = b.getAttribute('data-modo'); desenharVentilador(); };
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('[data-param]'), function(b){
+    b.onclick = function(){
+      var k = b.getAttribute('data-param');
+      var passo = Number(b.getAttribute('data-passo'));
+      var min = Number(b.getAttribute('data-min'));
+      var max = Number(b.getAttribute('data-max'));
+      S.vent[k] = Math.max(min, Math.min(max, S.vent[k] + passo));
+      desenharVentilador();
+    };
+  });
+  Array.prototype.forEach.call(el.querySelectorAll('[data-ie]'), function(b){
+    b.onclick = function(){
+      var lista = ['1:1', '1:1.5', '1:2', '1:3'];
+      var i = lista.indexOf(S.vent.ie);
+      i = Math.max(0, Math.min(lista.length - 1, i + Number(b.getAttribute('data-ie'))));
+      S.vent.ie = lista[i];
+      desenharVentilador();
+    };
+  });
+}
+
+function desenharVentiladorCurvas(ctx, cv, fase){
+  var W = cv.clientWidth || 720;
+  var H = 190;
+  ctx.fillStyle = '#060b14';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = 'rgba(90,140,180,.14)';
+  ctx.lineWidth = 1;
+  for (var gx = 0; gx < W; gx += 28){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+  for (var gy = 0; gy < H; gy += 28){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+
+  var caso = casoAtual();
+  var p = S.vent;
+  var calc = calcVent(p, caso.pesoPredito);
+  var ie = parseFloat(String(p.ie).split(':')[1]) || 2;
+  var tiFrac = 1 / (1 + ie);
+  var ciclos = 2;
+  var faseCiclo = (fase / (60 / Math.max(6, p.fr))) % 1;
+
+  var topoP = 6, alturaP = H * 0.46;
+  ctx.strokeStyle = '#f0a72b';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (var x = 0; x <= W; x++){
+    var pp = (faseCiclo + (x / W) * ciclos) % 1;
+    var pressao;
+    if (pp < tiFrac){
+      var u = pp / tiFrac;
+      if (p.modo === 'VCV') pressao = p.peep + (calc.pico - p.peep) * Math.min(1, u * 2.6);
+      else if (p.modo === 'PCV') pressao = p.peep + (calc.plato - p.peep);
+      else pressao = p.peep + p.ps;
+    } else {
+      pressao = p.peep * (1 - Math.exp(-(pp - tiFrac) * 8));
+    }
+    var y = topoP + alturaP - (pressao / 45) * alturaP;
+    if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+  }
+  ctx.stroke();
+
+  var topoF = H * 0.56, alturaF = H * 0.38;
+  ctx.strokeStyle = '#3fa9e0';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (var x2 = 0; x2 <= W; x2++){
+    var pf = (faseCiclo + (x2 / W) * ciclos) % 1;
+    var fluxo;
+    if (pf < tiFrac){
+      var uf = pf / tiFrac;
+      if (p.modo === 'VCV') fluxo = 1;
+      else if (p.modo === 'PCV') fluxo = Math.exp(-3 * uf);
+      else fluxo = Math.exp(-2.5 * uf);
+    } else {
+      fluxo = -0.55 * Math.exp(-(pf - tiFrac) * 6);
+    }
+    var yf = topoF + alturaF / 2 - fluxo * (alturaF / 2) * 0.85;
+    if (x2 === 0) ctx.moveTo(x2, yf); else ctx.lineTo(x2, yf);
+  }
+  ctx.stroke();
+
+  ctx.fillStyle = '#93b6d0';
+  ctx.font = '11px Verdana, sans-serif';
+  ctx.fillText('PRESSÃO', 8, topoP + 12);
+  ctx.fillText('FLUXO', 8, topoF + 12);
+  ctx.fillStyle = '#f0a72b';
+  ctx.fillText(p.modo, Math.max(8, W - 52), topoP + 12);
+}
+
+/* ---------- busca ---------- */
+function ligarBusca(){
+  var campo = document.getElementById('busca');
+  if (!campo) return;
+  campo.addEventListener('input', function(e){
+    var termo = String(e.target.value || '').toLowerCase().trim();
+    var cartoes = document.querySelectorAll('#conteudo .cartao');
+    Array.prototype.forEach.call(cartoes, function(c){
+      var texto = String(c.textContent || '').toLowerCase();
+      c.style.display = (!termo || texto.indexOf(termo) >= 0) ? '' : 'none';
+    });
+  });
+}
+
+/* ---------- inicialização ---------- */
+function iniciar(){
+  ligarPreferencias();
+  ligarBusca();
+
+  if (typeof google === 'undefined' || !google.script || !google.script.run){
+    mostrarErro('Este arquivo foi aberto fora do Apps Script',
+      'A página precisa ser publicada como App da Web. Use a URL de implantação.');
+    return;
+  }
+
+  google.script.run
+    .withSuccessHandler(function(dados){
+      if (!dados){
+        mostrarErro('O servidor não retornou dados', 'getConteudo() devolveu vazio.');
+        return;
+      }
+      DADOS = dados;
+      if (!DADOS.abas) DADOS.abas = [];
+      if (!DADOS.casos) DADOS.casos = [];
+      if (!DADOS.mapas) DADOS.mapas = [];
+      if (!DADOS.questoes) DADOS.questoes = [];
+      montarAbas();
+    })
+    .withFailureHandler(function(erro){
+      mostrarErro('Falha ao executar getConteudo() no servidor',
+        (erro && erro.message) ? erro.message : String(erro));
+    })
+    .getConteudo();
+}
+
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', iniciar);
+} else {
+  iniciar();
+}
+
+})();
+</script>
+</body>
+</html>
